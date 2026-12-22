@@ -20,8 +20,8 @@
         as: auto_shift {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping_term_ms = <300>;
-            quick_tap_ms = <0>;
+            tapping-term-ms = <300>;
+            quick-tap-ms = <0>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
@@ -29,8 +29,8 @@
         comma_semi: comma_semi {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping_term_ms = <300>;
-            quick_tap_ms = <0>;
+            tapping-term-ms = <300>;
+            quick-tap-ms = <0>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
@@ -38,8 +38,8 @@
         dot_qmark: dot_qmark {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping_term_ms = <300>;
-            quick_tap_ms = <0>;
+            tapping-term-ms = <300>;
+            quick-tap-ms = <0>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
@@ -47,7 +47,7 @@
         dot_qmark_excl: dot_qmark_excl {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping_term_ms = <200>;
+            tapping-term-ms = <200>;
             bindings = <&dot_qmark QMARK DOT>, <&kp EXCL>;
         };
     };
