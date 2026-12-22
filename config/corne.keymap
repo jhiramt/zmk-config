@@ -44,6 +44,15 @@
             bindings = <&kp>, <&kp>;
         };
 
+        lpar_rpar: lpar_rpar {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <300>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
         dot_qmark_excl: dot_qmark_excl {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
@@ -57,14 +66,15 @@
                 default_layer {
 // -----------------------------------------------------------------------------------------
 // |  Q  |  W  |  E  |  R  |  T  |     |  Y  |  U   |  I   |  O   |  P  |
-// | TAB |  A  |  S  |  D  |  F  |     |  G  |  H   |  J   |  K   |  L  |
+// |  A  |  S  |  D  |  F  |  G  |     |  H  |  J   |  K   |  L   |  () |
 // | .?! |  Z  |  X  |  C  |  V  |     |  B  |  N   |  M   |  ,;  |  '" |
 //             | GUI | LWR | SPC |     | ENT | RSE  | BSPC |
 // Bottom-left: tap . / hold ? / double-tap !
+// Row 2 rightmost: tap ( / hold )
                         display-name = "Base";
                         bindings = <
    AS(Q)   AS(W) AS(E) AS(R) AS(T)     AS(Y)   AS(U)  AS(I)     AS(O)     AS(P)
-   AS(TAB) AS(A) AS(S) AS(D) AS(F)     AS(G)   AS(H)  AS(J)     AS(K)     AS(L)
+   AS(A)   AS(S) AS(D) AS(F) AS(G)     AS(H)   AS(J)  AS(K)     AS(L)     &lpar_rpar RPAR LPAR
    &dot_qmark_excl AS(Z) AS(X) AS(C) AS(V)     AS(B)   AS(N)  AS(M)     &comma_semi SEMI COMMA AS(SQT)
         &kp LGUI &mo 1 &kp SPACE     AS(RET) &mo 2  &kp BSPC
                         >;
@@ -73,13 +83,14 @@
                 lower_layer {
 // -----------------------------------------------------------------------------------------
 // | ~     |  @  |  #  |  $  |  %  |     |  ^  |  &  |  *  |  (  |  )  |
-// | SHFT  | BT2 | BT3 | BT4 | BT5 |     | LFT | DWN |  UP | RGT |     |
+// | TAB   | BT1 | BT2 | BT3 | BT4 |     | LFT | DWN |  UP | RGT |     |
 // | CTRL  |     |     |     |     |     |     |     |     |     |     |
 //               | GUI |     | SPC |     | ENT | ESC | TAB |
+// Row 2 leftmost: tap TAB / hold Shift+TAB
                         display-name = "Lower";
                         bindings = <
    &kp TILDE    &kp AT       &kp HASH     &kp DLLR     &kp PRCNT        &kp CARET &kp AMPS  &kp KP_MULTIPLY &kp LPAR  &kp RPAR
-   &kp LSHFT    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4     &kp LEFT  &kp DOWN  &kp UP          &kp RIGHT &trans 
+   AS(TAB)      &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4     &kp LEFT  &kp DOWN  &kp UP          &kp RIGHT &trans 
    &kp LCTRL    &trans       &trans       &trans       &trans           &trans    &trans    &trans          &trans    &trans 
                              &kp LGUI     &trans       &kp SPACE        AS(RET)   &kp ESC   &kp TAB
                         >;
