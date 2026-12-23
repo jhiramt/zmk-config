@@ -29,7 +29,7 @@
         comma_semi: comma_semi {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <200>;
             quick-tap-ms = <0>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
@@ -38,7 +38,7 @@
         dot_qmark: dot_qmark {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <200>;
             quick-tap-ms = <0>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
@@ -47,7 +47,7 @@
         lpar_rpar: lpar_rpar {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <200>;
             quick-tap-ms = <0>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
@@ -65,17 +65,15 @@
 
                 default_layer {
 // -----------------------------------------------------------------------------------------
-// |  Q  |  W  |  E  |  R  |  T  |     |  Y  |  U   |  I   |  O   |  P  |
-// |  A  |  S  |  D  |  F  |  G  |     |  H  |  J   |  K   |  L   |  () |
-// | .?! |  Z  |  X  |  C  |  V  |     |  B  |  N   |  M   |  ,;  |  '" |
+// |  q  |  w  |  e  |  r  |  t  |     |  y  |  u   |  i   |  o   |  p  |
+// |  a  |  s  |  d  |  f  |  g  |     | ,;  |  h   |  j   |  k   |  l  |
+// |SHFT |  z  |  x  |  c  |  v  |     |  b  |  n   |  m   | .?!  |  () |
 //             | GUI | LWR | SPC |     | ENT | RSE  | BSPC |
-// Bottom-left: tap . / hold ? / double-tap !
-// Row 2 rightmost: tap ( / hold )
                         display-name = "Base";
                         bindings = <
-   AS(Q)   AS(W) AS(E) AS(R) AS(T)     AS(Y)   AS(U)  AS(I)     AS(O)     AS(P)
-   AS(A)   AS(S) AS(D) AS(F) AS(G)     AS(H)   AS(J)  AS(K)     AS(L)     &lpar_rpar RPAR LPAR
-   &dot_qmark_excl AS(Z) AS(X) AS(C) AS(V)     AS(B)   AS(N)  AS(M)     &comma_semi SEMI COMMA AS(SQT)
+   &kp Q   &kp W &kp E &kp R &kp T     &kp Y   &kp U  &kp I     &kp O     &kp P
+   &kp A   &kp S &kp D &kp F &kp G     &comma_semi SEMI COMMA  &kp H  &kp J     &kp K     &kp L
+   &kp LSHFT &kp Z &kp X &kp C &kp V     &kp B   &kp N  &kp M     &dot_qmark_excl    &lpar_rpar RPAR LPAR
         &kp LGUI &mo 1 &kp SPACE     AS(RET) &mo 2  &kp BSPC
                         >;
                 };
@@ -83,14 +81,13 @@
                 lower_layer {
 // -----------------------------------------------------------------------------------------
 // | ~     |  @  |  #  |  $  |  %  |     |  ^  |  &  |  *  |  (  |  )  |
-// | TAB   | BT1 | BT2 | BT3 | BT4 |     | LFT | DWN |  UP | RGT |     |
+// | TAB   | BT1 | BT2 | BT3 | BT4 |     |     | LFT | DWN |  UP | RGT |
 // | CTRL  |CLRALL|    |     |     |     |     |     |     |     |     |
 //               | GUI |     | SPC |     | ENT | ESC | TAB |
-// Row 2 leftmost: tap TAB / hold Shift+TAB
                         display-name = "Lower";
                         bindings = <
    &kp TILDE    &kp AT       &kp HASH     &kp DLLR     &kp PRCNT        &kp CARET &kp AMPS  &kp KP_MULTIPLY &kp LPAR  &kp RPAR
-   AS(TAB)      &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4     &kp LEFT  &kp DOWN  &kp UP          &kp RIGHT &trans 
+   AS(TAB)      &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4     &trans    &kp LEFT  &kp DOWN        &kp UP    &kp RIGHT
    &kp LCTRL    &bt BT_CLR_ALL &trans       &trans       &trans           &trans    &trans    &trans          &trans    &trans 
                              &kp LGUI     &trans       &kp SPACE        AS(RET)   &kp ESC   &kp TAB
                         >;
@@ -99,14 +96,14 @@
                 raise_layer {
 // -----------------------------------------------------------------------------------------
 // | 1! |  2@ |  3# |  4$ |  5% |     |  6^ |  7& |  8* |  9(  |  0)  |
-// | -_ |  =+ |  {  |  [  |  (  |     |  )  | LFT | DWN |  UP | RGT  |
+// | -_ |  =+ |  {  |  [  |  (  |     |  )  | LFT | DWN |  UP |  '"  |
 // | `~ |     |     |  ,< |  :  |     |  ;  |  .> | CTRL| META |      |
 //            | GUI | ESC | SPC |     | ENT |     | TAB |
                         display-name = "Raise";
                         bindings = <
 
    AS(N1)    AS(N2)    AS(N3)    AS(N4)    AS(N5)        AS(N6)    AS(N7)    AS(N8)    AS(N9)   AS(N0)
-   AS(MINUS) AS(EQUAL) &kp LBRC  &kp LBKT  &kp LPAR      &kp RPAR  &kp LEFT  &kp DOWN  &kp UP   &kp RIGHT
+   AS(MINUS) AS(EQUAL) &kp LBRC  &kp LBKT  &kp LPAR      &kp RPAR  &kp LEFT  &kp DOWN  &kp UP   AS(SQT)
    AS(GRAVE) &trans    &trans    AS(COMMA) &kp COLON     &kp SEMI  AS(DOT)   &kp LCTRL &kp RALT &trans
                        &kp LGUI  &kp ESC   &kp SPACE     AS(RET)   &trans    &kp TAB
                         >;
